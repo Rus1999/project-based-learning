@@ -32,12 +32,21 @@ function checkInput() {
     } else {
       decWarn.innerText = "";
 
-      biInput.value = decToBinary(inputText);
+      if (inputText === "") {
+
+        biInput.value = "";
+        hexInput.value = "";
+
+        return;
+      }
+
+      biInput.value = decToBinary(BigInt(inputText));
+      hexInput.value = decToHex(BigInt(inputText));
     }
 
 
   } else if (this.id === "hex-input") {
-    const reg = /[^0-9a-f]/g;
+    const reg = /[^0-9a-f]/ig;
 
     let inputText = this.value;
     let newText = "";
@@ -50,6 +59,7 @@ function checkInput() {
       this.value = newText;
     } else {
       hexWarn.innerText = "";
+
     }
   } else if (this.id === "bi-input") {
     const reg = /[^0-1]/g;
@@ -69,33 +79,58 @@ function checkInput() {
   }
 }
 
-function decToBinary(decVal, fullBinary = "") {
-  // console.log(decVal);
-
-  // TODO: Added edge case to catch number 0 (right now if 0 enter it will result with an empty string)
-
-
-  if (decVal / 2 === 0) {
-    console.log(fullBinary);
-    console.log("===");
-    return fullBinary;
-  } else if (decVal / 2 === 1) {
-    // console.log(decVal / 2);
-    // console.log(decVal % 2);
-    fullBinary = `${decVal / 2}${decVal % 2}${fullBinary}`;
-    console.log(fullBinary);
-    console.log("===");
-    return fullBinary;
+function decToBinary(decVal = 0n, fullBinary = "") {
+  if (decVal / 2n === 0n) {
+    // console.log(fullBinary);  
+    // console.log("===");
+    return (decVal % 2n) + fullBinary;
   }
 
   // console.log(decVal % 2);
-  fullBinary = (decVal % 2) + fullBinary;
+  fullBinary = (decVal % 2n) + fullBinary;
   // console.log(fullBinary);
-  return decToBinary(Math.trunc(decVal / 2), fullBinary);
+  return decToBinary((decVal / 2n), fullBinary);
 }
 
-function decToHex() {
-  // TODO: Added functionality
+function decToHex(decVal = 0n, fullHex = "") {
+
+  let hexChar = "";
+
+  switch (decVal % 16n) {
+    case 10n:
+      hexChar = "A";
+      console.log(hexChar);
+      break;
+    case 11n:
+      hexChar = "B";
+      break;
+    case 12n:
+      hexChar = "C";
+      break;
+    case 13n:
+      hexChar = "D";
+      break;
+    case 14n:
+      hexChar = "E";
+      break;
+    case 15n:
+      hexChar = "F";
+      console.log(hexChar);
+      break;
+    default:
+      hexChar = decVal % 16n
+  }
+
+  // exit condition & when 0 is entered
+  if (decVal / 16n === 0n) {
+    return hexChar + fullHex;
+  }
+
+
+  // console.log(decVal % 2);
+  fullHex = hexChar + fullHex;
+  // console.log(fullHex);
+  return decToHex((decVal / 16n), fullHex);
 }
 
 function hexToDec() {
@@ -118,6 +153,3 @@ function binaryToHex() {
 decInput.addEventListener("input", checkInput);
 hexInput.addEventListener("input", checkInput);
 biInput.addEventListener("input", checkInput);
-
-
-module.exports({ decToBinary });
