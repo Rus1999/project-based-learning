@@ -118,7 +118,7 @@ function decToHex(decVal = 0n, fullHex = "") {
       console.log(hexChar);
       break;
     default:
-      hexChar = decVal % 16n
+      hexChar = String(decVal % 16n);
   }
 
   // exit condition & when 0 is entered
