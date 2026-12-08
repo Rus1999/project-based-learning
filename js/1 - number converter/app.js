@@ -75,6 +75,16 @@ function checkInput() {
       this.value = newText;
     } else {
       biWarn.innerText = "";
+
+      if (inputText === "") {
+
+        decInput.value = "";
+        hexInput.value = "";
+
+        return;
+      }
+
+      decInput.value = binaryToDec(inputText.toString());
     }
   }
 }
@@ -133,19 +143,23 @@ function decToHex(decVal = 0n, fullHex = "") {
   return decToHex((decVal / 16n), fullHex);
 }
 
+function binaryToDec(binaryStr, decVal = 0n) {
+
+  let binStr = binaryStr.length - 1;
+
+  let exponentVal = 0n;
+
+  for (let i = binStr; i >= 0; i--) {
+    // console.log(i, exponentVal);
+    decVal += BigInt(binaryStr[i]) * (2n ** exponentVal);
+    exponentVal++;
+  }
+
+  // console.log(decVal);
+  return decVal;
+}
+
 function hexToDec() {
-  // TODO: Added functionality
-}
-
-function hexToBinary() {
-  // TODO: Added functionality
-}
-
-function binaryToDec() {
-  // TODO: Added functionality
-}
-
-function binaryToHex() {
   // TODO: Added functionality
 }
 
