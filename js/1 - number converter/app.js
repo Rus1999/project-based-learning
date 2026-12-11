@@ -31,19 +31,19 @@ function checkInput() {
       this.value = newText;
     } else {
       decWarn.innerText = "";
-
-      if (inputText === "") {
-
-        biInput.value = "";
-        hexInput.value = "";
-
-        return;
-      }
-
-      biInput.value = decToBinary(BigInt(inputText));
-      hexInput.value = decToHex(BigInt(inputText));
     }
 
+    if (inputText === "") {
+
+      biInput.value = "";
+      hexInput.value = "";
+
+      return;
+    }
+
+    inputText = this.value;
+    biInput.value = decToBinary(BigInt(inputText));
+    hexInput.value = decToHex(BigInt(inputText));
 
   } else if (this.id === "hex-input") {
     const reg = /[^0-9a-f]/ig;
@@ -59,18 +59,18 @@ function checkInput() {
       this.value = newText;
     } else {
       hexWarn.innerText = "";
-
-      if (inputText === "") {
-        decInput.value = "";
-        biInput.value = "";
-
-        return;
-      }
-
-      decInput.value = hexToDec(inputText);
-
     }
 
+    if (inputText === "") {
+      decInput.value = "";
+      biInput.value = "";
+
+      return;
+    }
+
+    inputText = this.value;
+    decInput.value = hexToDec(inputText);
+    biInput.value = decToBinary(BigInt(decInput.value));
   } else if (this.id === "bi-input") {
     const reg = /[^0-1]/g;
 
@@ -85,17 +85,19 @@ function checkInput() {
       this.value = newText;
     } else {
       biWarn.innerText = "";
-
-      if (inputText === "") {
-
-        decInput.value = "";
-        hexInput.value = "";
-
-        return;
-      }
-
-      decInput.value = binaryToDec(inputText.toString());
     }
+
+    if (inputText === "") {
+
+      decInput.value = "";
+      hexInput.value = "";
+
+      return;
+    }
+
+    inputText = this.value;
+    decInput.value = binaryToDec(inputText);
+    hexInput.value = decToHex(BigInt(decInput.value))
   }
 }
 
@@ -180,13 +182,7 @@ function hexToDec(hexStrInput, decVal = 0n) {
 
     let hexToDecVal = 0n;
 
-    // if (hexStr > 9) {
-
-    // } else {
-
-    // }
-
-    switch (hexStrInput[i]) {
+    switch (hexStrInput[i].toUpperCase()) {
       case "A":
         hexToDecVal = 10n;
         break;
@@ -209,7 +205,7 @@ function hexToDec(hexStrInput, decVal = 0n) {
         hexToDecVal = BigInt(hexStrInput[i]);
     }
 
-    console.log("Position[" + i + "]: " + hexToDecVal);
+    // console.log("Position[" + i + "]: " + hexToDecVal);
 
     decVal += hexToDecVal * (16n ** exponentVal);
     exponentVal++;
