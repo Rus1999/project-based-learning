@@ -60,7 +60,17 @@ function checkInput() {
     } else {
       hexWarn.innerText = "";
 
+      if (inputText === "") {
+        decInput.value = "";
+        biInput.value = "";
+
+        return;
+      }
+
+      decInput.value = hexToDec(inputText);
+
     }
+
   } else if (this.id === "bi-input") {
     const reg = /[^0-1]/g;
 
@@ -109,7 +119,7 @@ function decToHex(decVal = 0n, fullHex = "") {
   switch (decVal % 16n) {
     case 10n:
       hexChar = "A";
-      console.log(hexChar);
+      // console.log(hexChar);
       break;
     case 11n:
       hexChar = "B";
@@ -125,7 +135,7 @@ function decToHex(decVal = 0n, fullHex = "") {
       break;
     case 15n:
       hexChar = "F";
-      console.log(hexChar);
+      // console.log(hexChar);
       break;
     default:
       hexChar = String(decVal % 16n);
@@ -143,15 +153,15 @@ function decToHex(decVal = 0n, fullHex = "") {
   return decToHex((decVal / 16n), fullHex);
 }
 
-function binaryToDec(binaryStr, decVal = 0n) {
+function binaryToDec(binaryStrInput, decVal = 0n) {
 
-  let binStr = binaryStr.length - 1;
+  let binStr = binaryStrInput.length - 1;
 
   let exponentVal = 0n;
 
   for (let i = binStr; i >= 0; i--) {
     // console.log(i, exponentVal);
-    decVal += BigInt(binaryStr[i]) * (2n ** exponentVal);
+    decVal += BigInt(binaryStrInput[i]) * (2n ** exponentVal);
     exponentVal++;
   }
 
@@ -159,8 +169,54 @@ function binaryToDec(binaryStr, decVal = 0n) {
   return decVal;
 }
 
-function hexToDec() {
-  // TODO: Added functionality
+function hexToDec(hexStrInput, decVal = 0n) {
+  let hexStr = hexStrInput.length - 1;
+
+  let exponentVal = 0n;
+
+  let hexChar = "";
+
+  for (let i = hexStr; i >= 0; i--) {
+
+    let hexToDecVal = 0n;
+
+    // if (hexStr > 9) {
+
+    // } else {
+
+    // }
+
+    switch (hexStrInput[i]) {
+      case "A":
+        hexToDecVal = 10n;
+        break;
+      case "B":
+        hexToDecVal = 11n;
+        break;
+      case "C":
+        hexToDecVal = 12n;
+        break;
+      case "D":
+        hexToDecVal = 13n;
+        break;
+      case "E":
+        hexToDecVal = 14n;
+        break;
+      case "F":
+        hexToDecVal = 15n;
+        break;
+      default:
+        hexToDecVal = BigInt(hexStrInput[i]);
+    }
+
+    console.log("Position[" + i + "]: " + hexToDecVal);
+
+    decVal += hexToDecVal * (16n ** exponentVal);
+    exponentVal++;
+  }
+
+  return decVal;
+
 }
 
 
